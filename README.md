@@ -60,6 +60,22 @@ Blog 2025 es una aplicación web completa que funciona como un **blog interactiv
 - CRUD de notas adhesivas con **6 colores** (amarillo, azul, verde, rosa, naranja, morado)
 - Marcado de importancia (las importantes aparecen primero)
 
+### 🔔 Notificaciones
+- Notificaciones de **mensajes**, **solicitudes de amistad** y **solicitudes aceptadas**
+- Entrega en vivo vía WebSocket (`ws/notifications/`) con badge de no leídas sincronizado entre pestañas
+- Listado en `/notificaciones/` y opción de marcar todas como leídas
+
+### 🎓 Evaluaciones
+- Banco de preguntas por **temas**, con nivel (fácil / medio / difícil), opciones y explicación
+- Importación masiva de preguntas desde **JSON**
+- Cuestionarios en modo **Examen** (califica al final) o **Práctica** (verifica cada respuesta al instante)
+
+### 💼 Empleos
+- Búsqueda de ofertas en una API externa (cvmatcher / getinjob) con filtros de país, antigüedad, seniority y salario
+- Ofertas guardadas, marcado de nuevas y ocultar/restaurar ofertas
+- **Filtros de empleo** configurables (web en `/empleos/filtros/` o admin) que se ejecutan por cron y envían resumen por **email** y **Telegram**
+- Comandos: `python manage.py actualizar_ofertas` y `python manage.py notificar_empleos`
+
 ### 🔐 Autenticación y Roles
 - Registro e inicio de sesión con **email y contraseña**
 - Login con **Google** vía Firebase Auth
@@ -104,7 +120,9 @@ blog2025/
 │   ├── amigos/                  # Red social: solicitudes, bloqueo, perfil de red
 │   ├── chat/                    # Chat en tiempo real con WebSockets
 │   ├── notas/                   # Notas personales con colores
-│   └── Notificaciones/         # (Placeholders para futuro)
+│   ├── evaluaciones/            # Banco de preguntas y cuestionarios
+│   ├── empleos/                 # Búsqueda de empleos, filtros y avisos (email/Telegram)
+│   └── notificaciones/          # Notificaciones en vivo (WebSocket)
 │
 ├── templates/                   # Templates HTML
 │   ├── base.html                # Plantilla base principal
@@ -116,7 +134,10 @@ blog2025/
 │   ├── favoritos/               # Perfil de favoritos, grupos
 │   ├── amigos/                  # Lista de amigos, búsqueda
 │   ├── chat/                    # Home y sala de chat
-│   └── notas/                   # CRUD de notas
+│   ├── notas/                   # CRUD de notas
+│   ├── evaluaciones/            # Temas, preguntas y cuestionarios
+│   ├── empleos/                 # Búsqueda, guardados, ocultas y filtros
+│   └── notificaciones/          # Listado de notificaciones
 │
 ├── static/                      # Archivos estáticos
 │   ├── css/                     # Hojas de estilo
@@ -372,6 +393,10 @@ CHANNEL_LAYERS = {
 | `FIREBASE_APP_ID` | ID de la aplicación Firebase | ✅ Sí |
 | `GEMINI_API_KEY` | API Key de Google Gemini (para IA) | ❌ No |
 | `GEMINI_MODEL` | Modelo de Gemini (default: `gemini-2.5-flash`) | ❌ No |
+| `TELEGRAM_BOT_TOKEN` | Token del bot de Telegram (avisos de empleos) | ❌ No |
+| `TELEGRAM_CHAT_ID` | Chat de destino de los avisos de empleos | ❌ No |
+| `CSRF_TRUSTED_ORIGINS` | Orígenes confiables para CSRF (separados por coma) | ❌ No |
+| `CVM_EMAIL` / `CVM_PASSWORD` | Credenciales de la API externa de empleos | ❌ No |
 
 ---
 

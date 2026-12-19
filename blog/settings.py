@@ -47,8 +47,6 @@ LOCAL_APPS = (
     'applications.entrada',
     'applications.favoritos',
     'applications.chat',
-    'applications.notas',
-    'applications.evaluaciones',
     'applications.amigos',
     'applications.empleos',
     'applications.notificaciones',

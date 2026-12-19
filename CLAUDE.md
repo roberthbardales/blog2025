@@ -39,7 +39,7 @@ No hay linter, formatter ni build de frontend configurados. Solo `applications/e
 ## Arquitectura
 
 - Todas las apps viven en `applications/<app>/` y se registran en `LOCAL_APPS`. Casi todas se montan en la **raíz** en `blog/urls.py` (`re_path('', include(...))`), así que las rutas de distintas apps comparten espacio de nombres de URL y el orden de `include` importa. Cada app define `app_name` (`entrada_app`, `users_app`, `empleos_app`, …) → usar `reverse('<app>_app:<name>')`.
-- Apps: `users`, `home`, `entrada` (posts), `favoritos`, `amigos`, `chat`, `notas`, `evaluaciones`, `empleos`, `notificaciones`. El README no cubre las tres últimas.
+- Apps: `users`, `home`, `entrada` (posts), `favoritos`, `amigos`, `chat`, `empleos`, `notificaciones`. El README no cubre las dos últimas.
 - **Usuario custom** `users.User` (`AUTH_USER_MODEL`), login por email. El rol está en `User.ocupation` (`'0'` Administrador, `'1'` Usuario, `'2'` Otro). Control de acceso:
   - Vistas HTML: `AdministradorPermisoMixin` / `UsuarioPermisoMixin` en `applications/users/mixins.py` (superuser siempre pasa).
   - DRF: `EsAdministrador` / `EsUsuario` en `applications/users/permissions.py`.

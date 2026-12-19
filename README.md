@@ -1,12 +1,12 @@
 # 📝 Blog 2025
 
-Plataforma de blog social construida con Django, que combina publicación de artículos con funcionalidades de red social: chat en tiempo real, sistema de amigos, favoritos, notas personales y autenticación con Firebase/Google.
+Plataforma de blog social construida con Django, que combina publicación de artículos con funcionalidades de red social: chat en tiempo real, sistema de amigos, favoritos y autenticación con Firebase/Google.
 
 ---
 
 ## 📋 Descripción
 
-Blog 2025 es una aplicación web completa que funciona como un **blog interactivo con elementos de red social**. Los usuarios pueden publicar artículos con editor enriquecido, interactuar a través de comentarios y likes, chatear en tiempo real con sus amigos, organizar entradas favoritas en grupos y gestionar notas personales con colores. El sistema incluye roles de usuario (Administrador / Usuario), geolocalización de visitantes y un widget de clima en tiempo real para Lima, Perú.
+Blog 2025 es una aplicación web completa que funciona como un **blog interactivo con elementos de red social**. Los usuarios pueden publicar artículos con editor enriquecido, interactuar a través de comentarios y likes, chatear en tiempo real con sus amigos y organizar entradas favoritas en grupos. El sistema incluye roles de usuario (Administrador / Usuario), geolocalización de visitantes y un widget de clima en tiempo real para Lima, Perú.
 
 ---
 
@@ -56,19 +56,10 @@ Blog 2025 es una aplicación web completa que funciona como un **blog interactiv
 - Mover entradas entre grupos
 - Búsqueda y filtrado por grupo o categoría
 
-### 📒 Notas Personales
-- CRUD de notas adhesivas con **6 colores** (amarillo, azul, verde, rosa, naranja, morado)
-- Marcado de importancia (las importantes aparecen primero)
-
 ### 🔔 Notificaciones
 - Notificaciones de **mensajes**, **solicitudes de amistad** y **solicitudes aceptadas**
 - Entrega en vivo vía WebSocket (`ws/notifications/`) con badge de no leídas sincronizado entre pestañas
 - Listado en `/notificaciones/` y opción de marcar todas como leídas
-
-### 🎓 Evaluaciones
-- Banco de preguntas por **temas**, con nivel (fácil / medio / difícil), opciones y explicación
-- Importación masiva de preguntas desde **JSON**
-- Cuestionarios en modo **Examen** (califica al final) o **Práctica** (verifica cada respuesta al instante)
 
 ### 💼 Empleos
 - Búsqueda de ofertas en una API externa (cvmatcher / getinjob) con filtros de país, antigüedad, seniority y salario
@@ -119,8 +110,6 @@ blog2025/
 │   ├── favoritos/               # Sistema de favoritos con grupos
 │   ├── amigos/                  # Red social: solicitudes, bloqueo, perfil de red
 │   ├── chat/                    # Chat en tiempo real con WebSockets
-│   ├── notas/                   # Notas personales con colores
-│   ├── evaluaciones/            # Banco de preguntas y cuestionarios
 │   ├── empleos/                 # Búsqueda de empleos, filtros y avisos (email/Telegram)
 │   └── notificaciones/          # Notificaciones en vivo (WebSocket)
 │
@@ -134,8 +123,6 @@ blog2025/
 │   ├── favoritos/               # Perfil de favoritos, grupos
 │   ├── amigos/                  # Lista de amigos, búsqueda
 │   ├── chat/                    # Home y sala de chat
-│   ├── notas/                   # CRUD de notas
-│   ├── evaluaciones/            # Temas, preguntas y cuestionarios
 │   ├── empleos/                 # Búsqueda, guardados, ocultas y filtros
 │   └── notificaciones/          # Listado de notificaciones
 │
@@ -443,7 +430,6 @@ CHANNEL_LAYERS = {
 | `Friendship` | amigos | Relaciones de amistad con estados |
 | `Message` | chat | Mensajes del chat |
 | `UserStatus` | chat | Estado de presencia online/offline |
-| `Nota` | notas | Notas personales con colores |
 | `Home` | home | Configuración CMS de la landing |
 | `Suscribers` | home | Suscriptores del blog |
 | `Contact` | home | Mensajes de contacto |
@@ -458,7 +444,7 @@ CHANNEL_LAYERS = {
 |---|---|---|
 | **Superuser** | `is_superuser=True` | Acceso total + panel admin Django |
 | **Administrador** | `ocupation='0'` | Crear/editar/eliminar entradas, gestionar categorías, ver analytics de visitas |
-| **Usuario** | `ocupation='1'` | Leer entradas, comentar, dar like, favoritos, chat, notas, solicitudes de amistad |
+| **Usuario** | `ocupation='1'` | Leer entradas, comentar, dar like, favoritos, chat, solicitudes de amistad |
 | **Otro** | `ocupation='2'` | Acceso limitado |
 
 ---

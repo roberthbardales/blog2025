@@ -52,10 +52,6 @@
              href="{% url 'empleos_app:buscar-empleo' %}">
             <i class="fas fa-briefcase mr-2"></i>Empleos
           </a>
-          <a class="block w-full rounded-xl bg-violet-600 px-3 py-1 text-center text-sm font-semibold text-white transition-colors hover:bg-violet-700 no-underline"
-             href="{% url 'evaluaciones_app:tema-lista' %}">
-            <i class="fas fa-clipboard-check mr-2"></i>Evaluaciones
-          </a>
         </div>
       </div>
       {% endif %}
@@ -69,11 +65,6 @@
             Perfil
           </a>
 
-          <a href="{% url 'notas_app:lista-notas' %}"
-             class="flex items-center px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700 {% if request.path == '/notas/' %}bg-blue-600 text-white hover:bg-blue-600 hover:text-white{% endif %}">
-            <i class="fas fa-sticky-note w-4 mr-2 text-green-600 {% if request.path == '/notas/' %}text-white{% endif %}"></i>
-            Mis Notas
-          </a>
           <a href="{% url 'amigos_app:lista' %}"
              class="flex items-center justify-between px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700 {% if request.path == '/amigos/' %}bg-blue-600 text-white hover:bg-blue-600 hover:text-white{% endif %}">
             <span class="flex items-center">
